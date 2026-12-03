@@ -1,0 +1,14 @@
+build/
+.signing/
+local.properties
+.gradle/
+dist/
+.DS_Store
+.local/
+.env
+.env.*
+*.jks
+*.keystore
+*.p12
+*.pk8
+*.pem

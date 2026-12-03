@@ -1,0 +1,20 @@
+<resources>
+    <style name="AppTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">#75E1BF</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:statusBarColor">#101719</item>
+        <item name="android:navigationBarColor">#101719</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:windowBackground">#101719</item>
+        <item name="android:colorControlHighlight">#2275E1BF</item>
+        <item name="android:alertDialogTheme">@style/WheelDialog</item>
+    </style>
+    <style name="WheelDialog" parent="android:style/Theme.Material.Dialog.Alert">
+        <item name="android:colorAccent">#75E1BF</item>
+        <item name="android:colorBackground">#182225</item>
+        <item name="android:colorBackgroundFloating">#182225</item>
+        <item name="android:windowBackground">@drawable/dialog_background</item>
+        <item name="android:fontFamily">sans</item>
+    </style>
+</resources>
