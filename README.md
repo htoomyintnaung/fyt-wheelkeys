@@ -146,6 +146,29 @@ The first build generates a local signing key under `.signing/`, which is exclud
 
 The Gradle files also support opening the project in Android Studio using Gradle **8.9**, JDK **17**, and Android Gradle Plugin **8.7.3**.
 
+### Build a release on GitHub
+
+1. Open [Actions → Build release](https://github.com/htoomyintnaung/fyt-wheelkeys/actions/workflows/release.yml).
+2. Click **Run workflow** and select **main**.
+3. Optionally enter a version name, such as `1.1.0`. Leave it blank for an automatic `1.0.<build number>` name.
+4. Enable **Publish APK as a public GitHub Release** if you want a permanent public download on the Releases page. Otherwise the APK is available as a build artifact for 30 days.
+5. Once the run succeeds, download its artifact and unzip it to get `WheelKeys.apk` and its SHA-256 checksum.
+
+Pushing a tag such as `v1.1.0` also builds and publishes that version. The tagged commit must be on `main`. Existing releases are never overwritten; choose a new version for another release.
+
+Each new workflow run automatically sets Android's version code to the workflow run number plus one (the original local APK uses code 1). Re-running the same run retains its version code. Start a **new run** for a newer update; avoid re-running old versions for distribution. Version names do not control Android's update ordering.
+
+Repository maintainers must configure these **Actions secrets** before building:
+
+- `WHEELKEYS_KEYSTORE_BASE64`: the existing signing keystore, Base64-encoded.
+- `WHEELKEYS_KEYSTORE_PASSWORD`: its store password.
+- `WHEELKEYS_KEY_PASSWORD`: the signing key password.
+- `WHEELKEYS_KEY_ALIAS`: the signing key alias.
+
+Keep the keystore backed up privately. Never commit it. Release builds fail if the key or passwords are missing; they never generate a replacement key. Only trusted maintainers should be able to edit or run the release workflow. It does not run on pull requests.
+
+For local versioned release builds, set `RELEASE_BUILD=true`, `VERSION_CODE`, `VERSION_NAME`, `KEYSTORE`, `KEY_ALIAS`, `KEYSTORE_PASSWORD`, and `KEY_PASSWORD` before running `bash build.sh`. Ordinary local builds retain the original defaults.
+
 ## Verification and firmware research
 
 The automated tests cover configuration parsing, all 88 default entries, confirmed presets, name round-trips, Unicode and CRLF handling, invalid inputs, backup preservation, concurrent edits, and failed-save integrity.
